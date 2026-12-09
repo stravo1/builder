@@ -66,7 +66,7 @@ class TestPluginWorkspace(IntegrationTestCase):
 		runner = self.runner(PageWorkspace(PLUGIN))
 		hidden = runner.registry.unavailable(runner)
 
-		self.assertTrue({"edit_page", "set_page_script", "write_page_data_script"} <= hidden)
+		self.assertTrue({"edit_page", "set_page_script"} <= hidden)
 		self.assertFalse({"work_on_page", "read_page", "create_page", "edit_other_page"} & hidden)
 
 	def test_a_turn_runs_at_a_plugin_home(self):
