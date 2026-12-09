@@ -48,6 +48,10 @@ class TestPluginWorkspace(IntegrationTestCase):
 		self.assertIn("query_records", names)
 		self.assertFalse({"edit_page", "read_page", "create_page", "set_home_page"} & names)
 
+	def test_a_workspace_with_no_pages_gets_no_page_rules(self):
+		self.assertNotIn("edit_page", self.runner(Workspace(PLUGIN)).system_prompt)
+		self.assertIn("edit_page", self.runner(PageWorkspace(PLUGIN)).system_prompt)
+
 	def test_a_plugin_home_takes_a_page_as_the_dashboard_does(self):
 		runner = self.runner(PageWorkspace(PLUGIN))
 		hidden = runner.registry.unavailable(runner)
