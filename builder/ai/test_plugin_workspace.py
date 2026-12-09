@@ -42,6 +42,12 @@ class TestPluginWorkspace(IntegrationTestCase):
 		self.assertIn('"tab": "drafts"', ScreenContext(turn.workspace).text(turn))
 		self.assertEqual(ScreenContext(Workspace(PLUGIN)).text(turn), "")
 
+	def test_a_workspace_with_no_pages_has_no_page_tools(self):
+		names = set(Workspace(PLUGIN).registry.names())
+
+		self.assertIn("query_records", names)
+		self.assertFalse({"edit_page", "read_page", "create_page", "set_home_page"} & names)
+
 	def test_a_plugin_home_takes_a_page_as_the_dashboard_does(self):
 		runner = self.runner(PageWorkspace(PLUGIN))
 		hidden = runner.registry.unavailable(runner)
