@@ -64,9 +64,10 @@ class TestPluginWorkspace(IntegrationTestCase):
 
 	def test_a_plugin_home_takes_a_page_as_the_dashboard_does(self):
 		runner = self.runner(PageWorkspace(PLUGIN))
-		hidden = runner.registry.unavailable(runner)
+		runner.workspace.start(runner)
+		hidden = runner.registry.unavailable(runner.tool_context)
 
-		self.assertTrue({"edit_page", "set_page_script"} <= hidden)
+		self.assertTrue({"edit_page", "set_page_script"} <= runner.tool_context.held_back.keys())
 		self.assertFalse({"work_on_page", "read_page", "create_page", "edit_other_page"} & hidden)
 
 	def test_a_turn_runs_at_a_plugin_home(self):
