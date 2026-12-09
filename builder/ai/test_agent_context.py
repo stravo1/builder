@@ -41,7 +41,7 @@ class TestAgentContext(UnitTestCase):
 		self.assertEqual(self.app_text(Workspace("notes:1")), "Instructions for None")
 
 	def test_a_dashboard_chat_asks_apps_with_no_page(self):
-		runner = AgentRunner("hi", model="m", api_key="k")
+		runner = AgentRunner("hi", model="m", api_key="k", workspace=Workspace("test"))
 		with patch("frappe.get_hooks", side_effect=hooks):
 			self.assertEqual(AgentContext().text(runner), "Instructions for None")
 
@@ -56,7 +56,7 @@ class Fixed(ContextProvider):
 
 class TestContextProviders(UnitTestCase):
 	def test_the_context_joins_each_providers_text_in_order(self):
-		runner = AgentRunner("hi", model="m", api_key="k")
+		runner = AgentRunner("hi", model="m", api_key="k", workspace=Workspace("test"))
 		runner.loop_model = "m"
 		runner.context_providers = (Fixed("first"), Fixed(""), Fixed("second"))
 

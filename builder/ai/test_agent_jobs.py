@@ -129,4 +129,4 @@ class TestAgentJobs(IntegrationTestCase):
 			run_agent_job("hi", MODEL["name"], home="dashboard")
 
 		workspace = runner.call_args.kwargs["workspace"]
-		self.assertEqual((workspace.page_id, workspace.channel), (None, "dashboard"))
+		self.assertEqual((workspace.page_id, workspace.home), (None, "dashboard"))
