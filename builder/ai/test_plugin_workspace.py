@@ -39,8 +39,18 @@ class TestPluginWorkspace(IntegrationTestCase):
 	def test_the_screen_goes_to_bob_as_json(self):
 		turn = self.runner(Workspace(PLUGIN, context={"tab": "drafts"}))
 
-		self.assertIn('"tab": "drafts"', ScreenContext(turn.workspace).text(turn))
-		self.assertEqual(ScreenContext(Workspace(PLUGIN)).text(turn), "")
+		self.assertIn('"tab": "drafts"', ScreenContext(turn.workspace.context).text(turn))
+		self.assertEqual(ScreenContext({}).text(turn), "")
+
+	def test_the_editors_screen_is_told_by_the_page_context_alone(self):
+		screen = {"selected_block_ids": ["hero"], "canvas_theme": "dark", "tab": "drafts"}
+		workspace = PageWorkspace(PLUGIN, context=screen)
+		turn = self.runner(workspace)
+
+		told = next(p for p in workspace.context_providers if isinstance(p, ScreenContext)).text(turn)
+		self.assertNotIn("canvas_theme", told)
+		self.assertIn('"tab": "drafts"', told)
+		self.assertEqual((workspace.selected_block_ids, workspace.canvas_theme), (["hero"], "dark"))
 
 	def test_a_workspace_with_no_pages_has_no_page_tools(self):
 		names = set(Workspace(PLUGIN).registry.names())
